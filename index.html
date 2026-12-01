@@ -218,6 +218,7 @@
   .icon.data{background:linear-gradient(140deg,#f59e0b,#f43f5e)}
   .icon.data svg{width:25px;height:25px}
   .icon.hist{background:linear-gradient(140deg,#ef4444,#9f1239)}
+    .icon.portal{background:linear-gradient(140deg,#6366f1,#0ea5e9)}
   .icon.code{background:linear-gradient(140deg,#34d399,#059669)}
   .icon.hist svg{width:25px;height:25px}
   .desc b{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.06em}
@@ -274,7 +275,7 @@
       <input id="q" type="search" autocomplete="off" placeholder="搜索站点或关键词，如「微积分」「通知」" aria-label="搜索站点">
       <kbd>/</kbd>
     </div>
-    <p class="meta-line" id="metaLine">4 个站点 · 9 个官方入口 · 持续更新</p>
+    <p class="meta-line" id="metaLine">5 个站点 · 8 个官方入口 · 持续更新</p>
   </section>
 
   <section class="grid" id="grid" aria-label="我的站点">
@@ -345,6 +346,27 @@
       </p>
     </article>
 
+    <article class="card" data-key="大连大学 融合门户 统一身份认证 办事大厅 成绩 一网通办 服务 hall portal dlu">
+      <div class="card-top">
+        <div class="icon portal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/></svg>
+        </div>
+        <span class="pill">校内</span>
+      </div>
+      <h2>大连大学 · 融合门户<small>统一身份认证入口</small></h2>
+      <p class="desc">办事大厅、教务与成绩查询、一网通办都从这里进，登录一次就能跳各个业务系统。</p>
+      <ul class="chips"><li>办事大厅</li><li>成绩查询</li><li>一网通办</li></ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://hall.dlu.edu.cn/portal/home" target="_blank" rel="noopener">
+          打开门户
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <p class="tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>校内系统需要统一身份认证账号（学号）登录，校外访问可能要先连学校 VPN。</span>
+      </p>
+    </article>
 <article class="card" data-key="辽宁 创新创业 大赛 竞赛 通知 聚合 教育厅 双创 jingsai">
       <div class="card-top">
         <div class="icon flag" aria-hidden="true">
@@ -445,19 +467,6 @@
       </a>
     </div>
   </section>
-  <section class="section links-section" id="portal" aria-label="大连大学融合门户">
-    <div class="section-head">
-      <h2>大连大学 · 融合门户</h2>
-      <p>统一入口：办事大厅、成绩与一网通办</p>
-    </div>
-    <div class="links duo">
-      <a class="link" href="https://hall.dlu.edu.cn/portal/home" target="_blank" rel="noopener" data-key="大连大学 融合门户 统一身份 认证 办事大厅 一网通办 服务 hall portal">
-        <span class="lq">融</span>
-        <span class="lt"><b>大连大学 · 融合门户</b><span>hall.dlu.edu.cn</span></span>
-        <span class="arw">↗</span>
-      </a>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -534,7 +543,7 @@
     empty.classList.toggle('show', shownCards === 0 && shownLinks === 0);
     meta.textContent = term
       ? '找到 ' + (shownCards + shownLinks) + ' 个结果'
-      : '4 个站点 · 9 个官方入口 · 持续更新';
+      : '5 个站点 · 8 个官方入口 · 持续更新';
   }
   q.addEventListener('input', filter);
   q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; filter(); q.blur(); } });
