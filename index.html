@@ -274,7 +274,7 @@
       <input id="q" type="search" autocomplete="off" placeholder="搜索站点或关键词，如「微积分」「通知」" aria-label="搜索站点">
       <kbd>/</kbd>
     </div>
-    <p class="meta-line" id="metaLine">6 个站点 · 8 个官方入口 · 持续更新</p>
+    <p class="meta-line" id="metaLine">6 个站点 · 9 个官方入口 · 持续更新</p>
   </section>
 
   <section class="grid" id="grid" aria-label="我的站点">
@@ -473,6 +473,19 @@
       </a>
     </div>
   </section>
+  <section class="section links-section" id="portal" aria-label="大连大学融合门户">
+    <div class="section-head">
+      <h2>大连大学 · 融合门户</h2>
+      <p>统一入口：办事大厅、成绩与一网通办</p>
+    </div>
+    <div class="links duo">
+      <a class="link" href="https://hall.dlu.edu.cn/portal/home" target="_blank" rel="noopener" data-key="大连大学 融合门户 统一身份 认证 办事大厅 一网通办 服务 hall portal">
+        <span class="lq">融</span>
+        <span class="lt"><b>大连大学 · 融合门户</b><span>hall.dlu.edu.cn</span></span>
+        <span class="arw">↗</span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -549,7 +562,7 @@
     empty.classList.toggle('show', shownCards === 0 && shownLinks === 0);
     meta.textContent = term
       ? '找到 ' + (shownCards + shownLinks) + ' 个结果'
-      : '6 个站点 · 8 个官方入口 · 持续更新';
+      : '6 个站点 · 9 个官方入口 · 持续更新';
   }
   q.addEventListener('input', filter);
   q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; filter(); q.blur(); } });
