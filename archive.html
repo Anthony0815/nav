@@ -336,6 +336,9 @@
     .js .reveal{opacity:1;translate:none}
     #fx,.glow{display:none}
   }
+
+      .btn-off{opacity:.72;cursor:not-allowed;background:transparent;border:1px dashed var(--line);color:var(--ink-2);box-shadow:none}
+      .btn-off:hover{transform:none}
 </style>
 </head>
 <body>
@@ -379,8 +382,7 @@
       </a>
     </div>
     <div class="stats" aria-hidden="true">
-      <div class="stat"><b data-count="2">02</b><span>APPS · 应用</span></div>
-      <div class="stat"><b data-count="2">02</b><span>ONLINE · 入口</span></div>
+      <div class="stat"><b data-count="2">02</b><span>APPS · 应用</span></div> <div class="stat"><b data-count="1">01</b><span>ONLINE · 入口</span></div>
       <div class="stat"><b>24/7</b><span>ACCESS · 可访问</span></div>
     </div>
   </section>
@@ -404,14 +406,14 @@
         <p class="desc">209 道客观题、16 道简答题，可按章节、题型、难度自动组卷，在线答题后自动判分。</p>
         <ul class="chips"><li>题库组卷</li><li>自动判分</li><li>章节练习</li></ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://databig-ai.pocketbay.app" target="_blank" rel="noopener">
-            <span>打开网站</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
+          <span class="btn btn-off" aria-disabled="true">
+            <span>需开通 · 联系班长</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
         </div>
         <p class="tip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>PocketBay 站点会休眠，首次打开若显示 Waking up，属于正常唤醒，等 30–60 秒即可。</span>
+          <span>该站点已下架归档，需要用时联系班长开通入口，开通后再从本页进入。</span>
         </p>
       </article>
 
@@ -706,6 +708,28 @@
       else if (!rafId) { rafId = requestAnimationFrame(loop); }
     });
   }
+})();
+
+/* 兜底：2 秒内用户没滚动就全部显示，避免整页截图 / 分享预览出现空白区块 */
+(function () {
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!reveals.length) return;
+  var done = false;
+  function revealAll() {
+    if (done) return;
+    done = true;
+    reveals.forEach(function (el, i) {
+      if (el.classList.contains('in')) return;
+      setTimeout(function () {
+        el.classList.add('in');
+        setTimeout(function () { el.classList.remove('reveal', 'in'); }, 900);
+      }, i * 20);
+    });
+  }
+  var timer = setTimeout(revealAll, 2000);
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 40) { clearTimeout(timer); }
+  }, { passive: true });
 })();
 </script>
 </body>
