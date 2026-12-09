@@ -1239,6 +1239,28 @@
     });
   }
 })();
+
+/* 兜底：2 秒内用户没滚动就全部显示，避免整页截图 / 分享预览出现空白区块 */
+(function () {
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!reveals.length) return;
+  var done = false;
+  function revealAll() {
+    if (done) return;
+    done = true;
+    reveals.forEach(function (el, i) {
+      if (el.classList.contains('in')) return;
+      setTimeout(function () {
+        el.classList.add('in');
+        setTimeout(function () { el.classList.remove('reveal', 'in'); }, 900);
+      }, i * 20);
+    });
+  }
+  var timer = setTimeout(revealAll, 2000);
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 40) { clearTimeout(timer); }
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
